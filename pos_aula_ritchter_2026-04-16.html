@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Ritcher — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Verbo be, pronomes e occupations</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Ritcher &nbsp;•&nbsp;
+            <strong>Data:</strong> 16/04/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula sobre artigos a/an, pronomes pessoais, verbo be, occupations, frases negativas e perguntas curtas.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, trabalhamos principalmente a base de <strong>pronomes pessoais</strong> e do <strong>verbo be</strong>, com foco em frases afirmativas, negativas e perguntas simples. Também revisamos o uso de <strong>a / an</strong>, reforçando que a escolha depende do <strong>som inicial</strong> da palavra, e não apenas da letra. Por isso, vimos exemplos como <em>a university</em> e <em>a uniform</em>, porque ambas começam com som de <em>“y”</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, revisamos os pronomes <strong>I, you, he, she, we, they</strong> e também o uso de <strong>it</strong>, entendendo que <em>it</em> pode se referir a coisas e objetos, e que seu plural é <em>they</em>. Também conversamos sobre a diferença entre singular e plural e como isso afeta o verbo be: <em>am / is</em> para singular e <em>are</em> para plural, dependendo do sujeito da frase.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Em seguida, praticamos <strong>occupations</strong> como <em>singer, doctor, teacher, chef, manager, artist, athlete, photographer, pilot</em> e outras. Você montou frases como <em>She is Mary</em>, <em>They are musicians</em>, <em>I am a teacher</em> e <em>He is a doctor</em>, e também treinou a escuta com áudio.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Na parte gramatical, reforçamos bastante a <strong>negação com o verbo be</strong>, como em <em>I am not a manager</em>, <em>He isn’t a teacher</em> e <em>You are not a singer</em>. Também vimos que é possível contrair de maneiras diferentes na negativa, mas sem misturar formas como <em>he’s isn’t</em>. Outro ponto importante foi a prática das <strong>yes/no questions</strong>, invertendo o sujeito e o verbo be: <em>Are you a scientist?</em>, <em>Is Hannah an athlete?</em>, <em>Are they doctors?</em>
+            </p>
+            <p style="margin:0;">
+              No final, praticamos também as <strong>short answers</strong>, como <em>Yes, I am.</em>, <em>No, he isn’t.</em> e <em>Yes, they are.</em>, reforçando que na resposta curta positiva o mais natural é não usar contração. Fechamos a aula com uma atividade de vídeo e apresentação pessoal, com frases como <em>Hello, I’m Jeffrey Anderson</em>, <em>Excuse me</em> e <em>Nice to meet you</em>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Occupation</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) profissão / ocupação</em><br>
+                <small>She is a doctor.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Short answer</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) resposta curta</em><br>
+                <small>Yes, I am.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Gramática e estrutura</h3>
+            <ul>
+              <li><strong>a / an</strong> – artigos indefinidos</li>
+              <li><strong>sound of a vowel</strong> – som de vogal</li>
+              <li><strong>consonant sound</strong> – som de consoante</li>
+              <li><strong>pronoun</strong> – pronome</li>
+              <li><strong>singular</strong> – singular</li>
+              <li><strong>plural</strong> – plural</li>
+              <li><strong>verb be</strong> – verbo be (ser / estar)</li>
+              <li><strong>negative</strong> – negativa</li>
+              <li><strong>question</strong> – pergunta</li>
+              <li><strong>short answer</strong> – resposta curta</li>
+              <li><strong>contraction</strong> – contração</li>
+            </ul>
+
+            <h3>Pronomes e exemplos</h3>
+            <ul>
+              <li><strong>I</strong> – eu</li>
+              <li><strong>you</strong> – você / vocês</li>
+              <li><strong>he</strong> – ele</li>
+              <li><strong>she</strong> – ela</li>
+              <li><strong>it</strong> – ele / ela (para coisas, objetos, situações)</li>
+              <li><strong>we</strong> – nós</li>
+              <li><strong>they</strong> – eles / elas</li>
+            </ul>
+
+            <h3>Occupations vistas na aula</h3>
+            <ul>
+              <li><strong>singer</strong> – cantor(a)</li>
+              <li><strong>musician</strong> – músico(a)</li>
+              <li><strong>doctor</strong> – médico(a)</li>
+              <li><strong>teacher</strong> – professor(a)</li>
+              <li><strong>chef</strong> – chef / cozinheiro(a)</li>
+              <li><strong>manager</strong> – gerente</li>
+              <li><strong>artist</strong> – artista</li>
+              <li><strong>athlete</strong> – atleta</li>
+              <li><strong>photographer</strong> – fotógrafo(a)</li>
+              <li><strong>pilot</strong> – piloto</li>
+              <li><strong>scientist</strong> – cientista</li>
+              <li><strong>writer</strong> – escritor(a)</li>
+              <li><strong>flight attendant</strong> – comissário(a) de bordo</li>
+              <li><strong>soccer player</strong> – jogador(a) de futebol</li>
+            </ul>
+
+            <h3>Outras palavras úteis</h3>
+            <ul>
+              <li><strong>uniform</strong> – uniforme</li>
+              <li><strong>university</strong> – universidade</li>
+              <li><strong>excuse me</strong> – com licença / desculpa</li>
+              <li><strong>spell</strong> – soletrar</li>
+              <li><strong>nice to meet you</strong> – prazer em conhecer você</li>
+              <li><strong>new student</strong> – novo aluno</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>A university.</li>
+              <li>A uniform.</li>
+              <li>She is Mary.</li>
+              <li>I am Paul.</li>
+              <li>They are Betty and Swift.</li>
+              <li>We are studying.</li>
+              <li>He is a doctor.</li>
+              <li>I am a teacher.</li>
+              <li>They’re chefs.</li>
+              <li>I am not a manager.</li>
+              <li>He isn’t a teacher.</li>
+              <li>You are not a singer.</li>
+              <li>She’s not a student.</li>
+              <li>You are not an actor.</li>
+              <li>She is an athlete.</li>
+              <li>He is not an artist.</li>
+              <li>Are you a scientist?</li>
+              <li>Is Hannah an athlete?</li>
+              <li>Are they doctors?</li>
+              <li>Yes, I am.</li>
+              <li>No, he isn’t.</li>
+              <li>Nice to meet you.</li>
+              <li>Excuse me.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>A / An depende do som, não da letra:</strong> o correto é <em>a university</em> e <em>a uniform</em>, porque ambas começam com som de <em>“y”</em>, que é som de consoante.</li>
+              <li><strong>It não é the same as this/that:</strong> houve uma confusão inicial, mas reforçamos que <em>it</em> é usado para coisas / objetos / situações, enquanto <em>this / that</em> têm relação com proximidade.</li>
+              <li><strong>You pode ser singular ou plural:</strong> vimos que <em>you</em> pode significar tanto <em>você</em> quanto <em>vocês</em>, dependendo do contexto.</li>
+              <li><strong>Plural precisa aparecer também no substantivo:</strong> em frases como <em>We aren’t photographers</em> e <em>Are they students?</em>, não basta usar sujeito plural. O substantivo também precisa ir para o plural.</li>
+              <li><strong>Evitar colocar “a” depois de are:</strong> apareceu a tendência de dizer estruturas como <em>They are a soccer players</em>. O correto é <em>They are soccer players</em>.</li>
+              <li><strong>Negativa com verbo be:</strong> vimos que você pode dizer <em>He is not a teacher</em> ou <em>He isn’t a teacher</em>, mas não pode misturar as duas formas.</li>
+              <li><strong>Resposta curta positiva:</strong> em <em>short answers</em>, a forma positiva normalmente não vai contraída. Preferimos <em>Yes, they are</em> e não <em>Yes, they’re</em>.</li>
+              <li><strong>Perguntas com verbo be:</strong> a ordem correta é inverter verbo e sujeito, como em <em>Are you a musician?</em> e <em>Is Hannah an athlete?</em></li>
+              <li><strong>Pronúncia e ritmo:</strong> reforçamos pronúncias como <em>teacher</em>, <em>athlete</em>, <em>artist</em>, <em>doctor</em>, <em>musicians</em> e também a ligação sonora em expressões como <em>an actor</em> e <em>an artist</em>.</li>
+              <li><strong>“Excuse me” no contexto:</strong> além de significar “com licença”, vimos que também pode ser usado quando você não entende algo e quer que a pessoa repita.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+            <a
+              class="media-btn"
+              href="https://youtu.be/JjIV9YwUIII"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">74%</span></td>
+                <td class="talk-time">~37 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Ritcher</span></td>
+                <td><span class="talk-percent">26%</span></td>
+                <td class="talk-time">~13 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Lembrar de ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+            <p style="margin:6px 0 0 0;">
+              <a
+                href="https://babadum.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn secondary"
+                style="padding:8px 12px;border-radius:8px;font-weight:700;"
+              >
+                🎮 Abrir tarefa de casa (Babadum)
+              </a>
+            </p>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
